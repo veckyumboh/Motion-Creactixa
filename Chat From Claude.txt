@@ -1,0 +1,47 @@
+Reading the subtitle file for the motion graphic.
+Planning a short video on DED versus 3D design.
+
+Lagi menyusun animasinya: sekarang saya tulis file HTML motion graphic 9:16 (putih) yang diselaraskan dengan waktu di SRT, lalu saya render jadi MP4.
+
+Create the HTML motion graphic timeline (1080x1920, white bg) synced to the SRT
+index.html
+Inspect contact sheet of first test frames
+sheet1.png
+Inspect intro and gambar kerja scene frames
+sheet2.png
+Inspect intro, namun, DED ring, team scenes
+sheetA.png
+Inspect plan steps, DED checklist scenes
+sheetB.png
+Inspect final scenes: terarah, kesalahan, outro
+sheetC.png
+Check fixed frames: viewfinder, detail callout, belum cukup, team
+sheetD.png
+Spot-check encoded video frames
+sheetE.png
+Verify the fixed S1 frame from the final MP4
+chk_6.png
+Teks sudah muat di kartu. Video final siap, saya tampilkan sekarang.
+Presented file
+
+Motion graphic-nya sudah jadi: SEIKA_Kenapa_Butuh_DED_motion_graphic_9x16.mp4. Videonya berdurasi 67 detik, 1080×1920 (9:16), 30 fps, dengan background putih. Saya sudah cek beberapa frame hasil akhirnya, tapi belum menontonnya utuh sebagai video.
+
+Animasinya mengikuti waktu di SRT kamu. Urutannya:
+
+Intro (0–4 dtk): judul "Kenapa Butuh DED?".
+Desain 3D ≠ gambar kerja: dua kartu yang membandingkan fungsinya.
+Desain 3D: rumah isometrik yang "dibangun", lalu muncul label tampilan dan suasana (jendela menyala, matahari).
+Gambar kerja: denah dengan garis dimensi, grid struktur dan kolom, serta callout detail pemasangan sebagai pedoman tukang.
+"Namun…": ring 3D yang baru setengah penuh dengan tulisan "Belum cukup", lalu dilengkapi gambar kerja menjadi Detail Engineering Design.
+DED sebagai panduan tim pelaksana di lapangan.
+Ukuran, pintu dan jendela, lalu detail konstruksi (pondasi dan kolom).
+Semua pekerjaan punya acuan yang jelas, lalu pekerjaan lebih terarah, lalu kesalahan menurun.
+Penutup: "Pastikan… bersama SEIKA".
+
+Beberapa hal yang perlu kamu tahu:
+
+Logo SEIKA itu buatan saya (kotak biru dengan atap rumah) sebagai placeholder. Ganti dengan logo asli kalau ada, kirim saja filenya.
+Warna dan font saya pilih sendiri (biru, oranye, font Poppins). Beberapa isi visual, seperti "Pondasi, Struktur, Dinding & atap, Finishing" dan angka "10,0 m / 7,0 m", hanya ilustrasi dan tidak disebut di narasi.
+Videonya tanpa suara dan tanpa subtitle. Tinggal tumpuk audio dan SRT kamu di editor, karena waktunya sudah disesuaikan.
+
+Kalau mau, saya bisa buatkan versi dengan subtitle dari SRT di bagian bawah, ganti warna sesuai brand, atau ubah ke durasi dan rasio lain.
