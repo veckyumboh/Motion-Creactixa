@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:02,800
+Kenapa produksi motion graphic sekarang bisa jauh lebih cepat?
+
+2
+00:00:02,900 --> 00:00:04,500
+Kalau dulu semua keyframe harus digeser manual satu per satu.
+
+3
+00:00:04,600 --> 00:00:06,200
+Sekarang waktu tiap scene langsung sinkron otomatis dari file SRT.
+
+4
+00:00:06,300 --> 00:00:07,900
+Mulai dari parsing subtitle, QA contact sheet, sampai render MP4.
+
+5
+00:00:08,000 --> 00:00:09,500
+Semua berjalan deterministik dengan hasil tajam 30 fps.
+
+6
+00:00:09,600 --> 00:00:11,600
+Siap dipakai lintas Windows dan Linux bersama CREACTIXA.

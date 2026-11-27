@@ -1,0 +1,39 @@
+{
+  "title": "demo-starter",
+  "outputName": "demo-starter_9x16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "crf": 18,
+  "preset": "medium",
+  "srtFile": "subtitles.srt",
+  "continuousScenes": true,
+  "startAtZero": true,
+  "tailPaddingSec": 0.4,
+  "scenes": [
+    {
+      "id": "intro",
+      "label": "Intro & Hook",
+      "cueStart": 1,
+      "cueEnd": 1
+    },
+    {
+      "id": "compare",
+      "label": "Perbandingan Manual vs SRT",
+      "cueStart": 2,
+      "cueEnd": 3
+    },
+    {
+      "id": "workflow",
+      "label": "Alur Produksi Otomatis",
+      "cueStart": 4,
+      "cueEnd": 5
+    },
+    {
+      "id": "outro",
+      "label": "Penutup & CTA Brand",
+      "cueStart": 6,
+      "cueEnd": 6
+    }
+  ]
+}

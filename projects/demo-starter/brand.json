@@ -1,0 +1,19 @@
+{
+  "name": "CREACTIXA",
+  "tagline": "Motion graphic presisi & siap produksi",
+  "colors": {
+    "primary": "#1a56ff",
+    "primarySoft": "#eaf0ff",
+    "accent": "#f97316",
+    "accentSoft": "#fff3e8",
+    "success": "#16a34a",
+    "successSoft": "#e8f8ee",
+    "danger": "#ef4444",
+    "dangerSoft": "#feeceb",
+    "background": "#ffffff",
+    "surface": "#f8fafc",
+    "text": "#0f172a",
+    "muted": "#64748b",
+    "border": "#e2e8f0"
+  }
+}

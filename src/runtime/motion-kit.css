@@ -1,0 +1,312 @@
+/* Local bundled Poppins fonts (@fontsource/poppins) — works 100% offline on Windows/Linux/macOS */
+@import url('/node_modules/@fontsource/poppins/400.css');
+@import url('/node_modules/@fontsource/poppins/500.css');
+@import url('/node_modules/@fontsource/poppins/600.css');
+@import url('/node_modules/@fontsource/poppins/700.css');
+@import url('/node_modules/@fontsource/poppins/800.css');
+@import url('/node_modules/@fontsource/poppins/900.css');
+
+:root {
+  --stage-w: 1080px;
+  --stage-h: 1920px;
+
+  /* Default brand palette (overridden dynamically by brand.json) */
+  --brand-primary: #1a56ff;
+  --brand-primary-soft: #eaf0ff;
+  --brand-accent: #f97316;
+  --brand-accent-soft: #fff3e8;
+  --brand-success: #16a34a;
+  --brand-success-soft: #e8f8ee;
+  --brand-danger: #ef4444;
+  --brand-danger-soft: #feeceb;
+  --brand-bg: #ffffff;
+  --brand-surface: #f8fafc;
+  --brand-text: #0f172a;
+  --brand-muted: #64748b;
+  --brand-border: #e2e8f0;
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--brand-bg);
+  font-family: var(--font-sans);
+  color: var(--brand-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* Disable implicit CSS transitions so every frame seek is 100% deterministic */
+body:not(.allow-css-transitions) * {
+  transition: none !important;
+  animation: none !important;
+}
+
+.stage {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  background: var(--brand-bg);
+  overflow: hidden;
+}
+
+/* Global top progress bar */
+.top-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: #edf2f7;
+  z-index: 40;
+}
+
+.top-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--brand-primary);
+  transform-origin: left center;
+}
+
+/* Persistent top-left mini brand bar (like Referensi - 1.mp4) */
+.brand-header {
+  position: absolute;
+  top: 56px;
+  left: 56px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 35;
+  opacity: 0;
+}
+
+.brand-header-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--brand-primary);
+  display: grid;
+  place-items: center;
+}
+
+.brand-header-name {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--brand-text);
+}
+
+/* Scene container */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 150px 72px 130px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Reusable clean vector UI components */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 44px;
+  border-radius: 999px;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pill-primary {
+  background: var(--brand-primary);
+  color: #ffffff;
+}
+
+.pill-accent {
+  background: var(--brand-accent);
+  color: #ffffff;
+}
+
+.pill-soft-primary {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.pill-soft-accent {
+  background: var(--brand-accent-soft);
+  color: var(--brand-accent);
+}
+
+.pill-soft-success {
+  background: var(--brand-success-soft);
+  color: var(--brand-success);
+}
+
+.pill-dark {
+  background: #111827;
+  color: #ffffff;
+}
+
+.card {
+  width: 100%;
+  background: #ffffff;
+  border: 3px solid var(--brand-border);
+  border-radius: 36px;
+  padding: 44px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+}
+
+/* QA overlay badge — ONLY rendered when qa.mjs passes ?qaLabel=1 */
+#__qa-badge {
+  display: none;
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  right: 24px;
+  padding: 18px 26px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  z-index: 999;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#__qa-badge.visible {
+  display: flex;
+}
+
+/* Interactive preview mode — ONLY active when URL has ?preview=1 */
+body.preview-mode {
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#__preview-viewport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: calc(100vh - 110px);
+  margin-bottom: 110px;
+}
+
+body.preview-mode .stage {
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  border-radius: 16px;
+  transform-origin: center center;
+}
+
+#__preview-hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  background: #111827;
+  border-top: 1px solid #1f2937;
+  color: #f8fafc;
+  padding: 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 2000;
+  font-family: var(--font-sans);
+}
+
+#__preview-hud .hud-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#__preview-hud button {
+  background: #1f2937;
+  color: #f8fafc;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#__preview-hud button:hover {
+  background: #374151;
+}
+
+#__preview-hud button.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+#__preview-hud input[type='range'] {
+  flex: 1;
+  accent-color: var(--brand-primary);
+}
+
+#__preview-hud .hud-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: #cbd5e1;
+  min-width: 210px;
+  text-align: right;
+}
+
+#__preview-hud .hud-scenes {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+#__preview-hud .hud-scenes button {
+  font-size: 12px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+#__preview-caption {
+  display: none;
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  bottom: 90px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  padding: 20px 30px;
+  border-radius: 20px;
+  font-size: 34px;
+  line-height: 1.35;
+  text-align: center;
+  font-weight: 600;
+  z-index: 950;
+}
+
+#__preview-caption.visible {
+  display: block;
+}
