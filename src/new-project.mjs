@@ -61,9 +61,18 @@ function main() {
   fs.writeFileSync(projectJsonPath, JSON.stringify(projectCfg, null, 2) + '\n', 'utf8');
 
   if (flags.brand) {
-    const brandCfg = JSON.parse(fs.readFileSync(brandJsonPath, 'utf8'));
-    brandCfg.name = String(flags.brand).toUpperCase();
-    fs.writeFileSync(brandJsonPath, JSON.stringify(brandCfg, null, 2) + '\n', 'utf8');
+    const brandSlug = String(flags.brand).trim().toLowerCase();
+    const sharedBrandJson = path.join(REPO_ROOT, 'brands', brandSlug, 'brand.json');
+    if (fs.existsSync(sharedBrandJson)) {
+      projectCfg.brandRef = brandSlug;
+      fs.writeFileSync(projectJsonPath, JSON.stringify(projectCfg, null, 2) + '\n', 'utf8');
+      // Keep local brand.json as clean optional override so changes in brands/<slug>/brand.json cascade automatically
+      fs.writeFileSync(brandJsonPath, '{}\n', 'utf8');
+    } else {
+      const brandCfg = JSON.parse(fs.readFileSync(brandJsonPath, 'utf8'));
+      brandCfg.name = String(flags.brand).toUpperCase();
+      fs.writeFileSync(brandJsonPath, JSON.stringify(brandCfg, null, 2) + '\n', 'utf8');
+    }
   }
 
   console.log(`Project baru dibuat: projects/${slug}/`);

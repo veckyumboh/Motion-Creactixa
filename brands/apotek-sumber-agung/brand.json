@@ -1,0 +1,49 @@
+{
+  "slug": "apotek-sumber-agung",
+  "name": "APOTEK SUMBER AGUNG",
+  "tagline": "Sumber Kesehatan Keluarga",
+  "industry": "Apotek Komunitas & Layanan Kefarmasian (Margodadi, Sumber Agung, Parerejo — Lampung)",
+  "paletteVerified": false,
+  "paletteNote": "Palet healthcare emerald/teal sementara; sesuaikan jika sudah ada kode hex resmi dari aset cabang Apotek Sumber Agung.",
+  "logo": {
+    "file": "",
+    "iconBg": "#0F9D58",
+    "style": "rounded-tile"
+  },
+  "colors": {
+    "primary": "#0F9D58",
+    "primarySoft": "#E8F7EE",
+    "accent": "#0284C7",
+    "accentSoft": "#E0F2FE",
+    "success": "#16A34A",
+    "successSoft": "#E8F8EE",
+    "danger": "#E11D48",
+    "dangerSoft": "#FFE4E6",
+    "background": "#FFFFFF",
+    "surface": "#F7FBF9",
+    "text": "#0F172A",
+    "muted": "#5B6B7C",
+    "border": "#D9ECE1"
+  },
+  "typography": {
+    "headingFont": "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "bodyFont": "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "headingWeight": 700,
+    "uppercaseHeadings": false
+  },
+  "motionDna": {
+    "vibe": "warm-friendly-healthcare",
+    "pacing": "calm-clear",
+    "cornerRadius": "34px",
+    "strokeWidth": 5,
+    "defaultRatio": "9:16",
+    "motifs": ["label-zoom", "myth-vs-fact", "medicine-checklist", "soft-pills"],
+    "preferredTransitions": ["fade-lift", "soft-scale", "card-pop"]
+  },
+  "voiceTone": {
+    "style": "Hangat, tenang, jelas, ramah, bertanggung jawab secara medis",
+    "formula": "Kebingungan sehari-hari → Penjelasan sederhana → Satu takeaway → Arahkan konsultasi ke tenaga kefarmasian",
+    "defaultCta": "Kalau masih ragu cara pakainya, tanyakan dulu ke tenaga kefarmasian Apotek Sumber Agung.",
+    "hashtags": ["#ApotekSumberAgung", "#SumberKesehatanKeluarga", "#Apotek"]
+  }
+}

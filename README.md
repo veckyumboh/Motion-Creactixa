@@ -50,9 +50,10 @@ npm run doctor
 
 | Perintah | Fungsi |
 | :--- | :--- |
-| `npm run doctor` | Cek Node.js, Chrome/Edge, FFmpeg, dan font lokal |
-| `npm run new -- <slug> [--brand "NAMA"]` | Buat folder project video baru dari template |
-| `npm run inspect -- <slug>` | Parse `subtitles.srt` & tampilkan tabel timing scene |
+| `npm run doctor` | Cek Node.js, Chrome/Edge, FFmpeg, font lokal, Brand DNA, & project |
+| `npm run new-brand -- <slug> [--name "NAMA"]` | Buat folder Brand Context & Brand DNA klien baru di `brands/<slug>/` |
+| `npm run new -- <slug> [--brand seika]` | Buat folder project video baru (otomatis terhubung ke Brand DNA jika cocok) |
+| `npm run inspect -- <slug>` | Parse `subtitles.srt` & tampilkan tabel timing scene + Brand DNA aktif |
 | `npm run preview -- <slug>` | Jalankan server preview interaktif (play/pause, scrubber, frame step, overlay SRT) |
 | `npm run qa -- <slug>` | Render keyframe tiap scene menjadi contact sheet `dist/qa/sheet_*.png` |
 | `npm run render -- <slug>` | Render deterministik frame-by-frame ke MP4 H.264 (`dist/*.mp4`) + `verify_sheet.png` |
@@ -116,22 +117,25 @@ Secara default `"continuousScenes": true` menjaga transisi antar-scene tetap mul
 
 ```text
 Motion-Creactixa/
+├── brands/                   # Client Brand Context (context.md), Brand DNA (brand.json), & logo assets per brand
+├── references/               # Kumpulan video, moodboard, & catatan referensi motion graphic
 ├── src/
-│   ├── env.mjs               # Auto-detect Chrome/Edge (Win/Linux/Mac), FFmpeg, static server
+│   ├── env.mjs               # Auto-detect Chrome/Edge (Win/Linux/Mac), FFmpeg, Brand DNA loader, static server
 │   ├── srt.mjs               # Parser SRT & sinkronisasi boundary scene otomatis
-│   ├── doctor.mjs            # Cek kesiapan environment
+│   ├── doctor.mjs            # Cek kesiapan environment & daftar Brand DNA
 │   ├── inspect.mjs           # Audit cue SRT & durasi scene
+│   ├── new-brand.mjs         # Generator folder brand klien baru dari brands/_template/
 │   ├── new-project.mjs       # Generator project baru dari template
 │   ├── preview.mjs           # Local server + HUD scrubber interaktif
 │   ├── qa.mjs                # Generator contact sheet PNG via FFmpeg tile
 │   ├── render.mjs            # Renderer Playwright -> pipe FFmpeg H.264 MP4
 │   └── runtime/
 │       ├── motion-kit.css    # Font Poppins offline, canvas stage, komponen & preview HUD
-│       └── motion-kit.js     # Helper easing, stagger, sceneState, drawStroke, seek API
+│       └── motion-kit.js     # Helper easing, stagger, sceneState, drawStroke, applyBrand, seek API
 ├── templates/
 │   └── default/              # Template dasar untuk `npm run new`
 ├── projects/
-│   └── demo-starter/         # Contoh project 12 detik (4 scene) siap uji coba
+│   └── demo-starter/         # Contoh project 12 detik (project produksi lain otomatis di-ignore Git)
 ├── .env.example              # Override opsional CHROME_PATH / FFMPEG_PATH
 └── package.json
 ```

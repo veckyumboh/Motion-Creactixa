@@ -1,0 +1,50 @@
+{
+  "slug": "wateral",
+  "name": "WATERAL",
+  "tagline": "WAteral, Refresh Your Day.",
+  "company": "PT Tirta Kencana Berlian",
+  "industry": "Air Mineral Dalam Kemasan Lokal (Lampung)",
+  "paletteVerified": true,
+  "logo": {
+    "file": "",
+    "iconBg": "#103B5C",
+    "style": "rounded-tile"
+  },
+  "colors": {
+    "primary": "#103B5C",
+    "primarySoft": "#E0F7FA",
+    "accent": "#E11D48",
+    "accentSoft": "#FFE4E6",
+    "cyan": "#06B6D4",
+    "success": "#0D9488",
+    "successSoft": "#CCFBF1",
+    "danger": "#E11D48",
+    "dangerSoft": "#FFE4E6",
+    "background": "#FFFFFF",
+    "surface": "#F0FAFC",
+    "text": "#103B5C",
+    "muted": "#4B6B82",
+    "border": "#CBE9F0"
+  },
+  "typography": {
+    "headingFont": "'Barlow Condensed', 'Poppins', -apple-system, sans-serif",
+    "bodyFont": "'Inter', 'Poppins', -apple-system, sans-serif",
+    "headingWeight": 800,
+    "uppercaseHeadings": true
+  },
+  "motionDna": {
+    "vibe": "fresh-crisp-hydration",
+    "pacing": "energetic-light",
+    "cornerRadius": "32px",
+    "strokeWidth": 6,
+    "defaultRatio": "9:16",
+    "motifs": ["primary-red-arc", "cyan-wave", "pale-cyan-circles", "rising-bubbles"],
+    "preferredTransitions": ["wave-wipe", "bubble-pop", "fade-lift"]
+  },
+  "voiceTone": {
+    "style": "Kasual, hangat, segar, ringan, percaya diri",
+    "formula": "Momen familiar → Jeda minum → Produk hadir natural → Rasa segar / langkah berikutnya",
+    "defaultCta": "WAteral, Refresh Your Day.",
+    "hashtags": []
+  }
+}

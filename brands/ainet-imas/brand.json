@@ -1,0 +1,63 @@
+{
+  "slug": "ainet-imas",
+  "name": "AINET",
+  "tagline": "Beyond Connectivity",
+  "industry": "Provider Internet & WiFi Rumah Lokal (Pringsewu, Lampung)",
+  "paletteVerified": false,
+  "paletteNote": "Mengacu pada identitas biru-merah AINET dari Brand DNA; sesuaikan hex persis dari aset resmi AINET & IMAS.",
+  "logo": {
+    "file": "",
+    "iconBg": "#1D4ED8",
+    "style": "rounded-tile"
+  },
+  "colors": {
+    "primary": "#1D4ED8",
+    "primarySoft": "#EFF6FF",
+    "accent": "#DC2626",
+    "accentSoft": "#FEF2F2",
+    "success": "#16A34A",
+    "successSoft": "#E8F8EE",
+    "danger": "#DC2626",
+    "dangerSoft": "#FEF2F2",
+    "background": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "text": "#0F172A",
+    "muted": "#64748B",
+    "border": "#E2E8F0"
+  },
+  "typography": {
+    "headingFont": "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "bodyFont": "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "headingWeight": 800,
+    "uppercaseHeadings": true
+  },
+  "motionDna": {
+    "vibe": "responsive-local-connectivity",
+    "pacing": "snappy-clear",
+    "cornerRadius": "32px",
+    "strokeWidth": 6,
+    "defaultRatio": "9:16",
+    "motifs": ["wifi-signal-waves", "speed-meter", "cost-comparison", "support-steps"],
+    "preferredTransitions": ["signal-pulse", "card-pop", "fade-lift"]
+  },
+  "voiceTone": {
+    "style": "Lugas, santai, tanggap, dekat dengan warga (pakai 'kamu' & 'Mimin')",
+    "formula": "Aktivitas terganggu → Pelanggan butuh kejelasan → Tunjukkan respons / solusi → Langkah berikutnya",
+    "defaultCta": "Cek area dan konsultasi gratis dulu bersama Mimin AINET.",
+    "hashtags": []
+  },
+  "subBrands": {
+    "ainet": {
+      "name": "AINET",
+      "tagline": "Beyond Connectivity",
+      "localCatchphrase": "Iki lho WiFi-ne wong Pringsewu",
+      "defaultCta": "Cek area & konsultasi gratis atau hubungi Mimin saat ada kendala."
+    },
+    "imas": {
+      "name": "IMAS",
+      "tagline": "UNTUNG ADA IMAS, HARGA HEMAT KUOTA TANPA BATAS.",
+      "hashtags": ["#UntungAdaImas"],
+      "defaultCta": "Mau tahu paket IMAS yang cocok buat di rumah? Tanya dan cek area dulu, ya."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "template",
+  "name": "NAMA BRAND",
+  "tagline": "Tagline singkat brand di sini",
+  "industry": "Industri / kategori bisnis klien",
+  "logo": {
+    "file": "",
+    "iconBg": "#1a56ff",
+    "style": "rounded-tile"
+  },
+  "colors": {
+    "primary": "#1a56ff",
+    "primarySoft": "#eaf0ff",
+    "accent": "#f97316",
+    "accentSoft": "#fff3e8",
+    "success": "#16a34a",
+    "successSoft": "#e8f8ee",
+    "danger": "#ef4444",
+    "dangerSoft": "#feeceb",
+    "background": "#ffffff",
+    "surface": "#f8fafc",
+    "text": "#0f172a",
+    "muted": "#64748b",
+    "border": "#e2e8f0"
+  },
+  "typography": {
+    "headingFont": "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "bodyFont": "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "headingWeight": 800,
+    "uppercaseHeadings": true
+  },
+  "motionDna": {
+    "vibe": "clean-modern-vector",
+    "pacing": "crisp-snappy",
+    "cornerRadius": "36px",
+    "strokeWidth": 6,
+    "defaultRatio": "9:16",
+    "preferredTransitions": ["fade-lift", "draw-stroke", "card-pop"]
+  },
+  "voiceTone": {
+    "style": "Edukatif, jelas, profesional, ramah",
+    "defaultCta": "Hubungi tim kami sekarang"
+  }
+}

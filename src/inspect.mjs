@@ -9,7 +9,9 @@ function main() {
 
   console.log(`=== Project Inspection: ${slug} ===`);
   console.log(`Title     : ${projectConfig.title || slug}`);
-  console.log(`Brand     : ${brand.name || '(tidak diatur)'}`);
+  console.log(
+    `Brand     : ${brand.name || '(tidak diatur)'}${bundle.brandRef ? ` (Brand DNA: brands/${bundle.brandRef}/)` : ''}`
+  );
   console.log(`Canvas    : ${timeline.width}x${timeline.height} @ ${timeline.fps} fps`);
   console.log(`Duration  : ${timeline.totalDuration.toFixed(3)}s (${timeline.totalFrames} frames)`);
   console.log(`SRT File  : ${bundle.srtPath || '(tidak ada)'}`);

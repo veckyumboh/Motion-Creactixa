@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { REPO_ROOT, findChromeExecutable, findFfmpegExecutable } from './env.mjs';
+import { REPO_ROOT, findChromeExecutable, findFfmpegExecutable, listBrands } from './env.mjs';
 
 async function main() {
   console.log('=== Motion Creactixa — Environment Doctor ===\n');
@@ -63,14 +63,17 @@ async function main() {
     console.log('Font Lokal: MISSING (jalankan `npm install`)');
   }
 
-  // 5. List projects
+  // 5. List brands & projects
+  const brands = listBrands();
+  console.log(`\nBrand DNA : ${brands.length > 0 ? brands.join(', ') : '(belum ada)'}`);
+
   const projectsDir = path.join(REPO_ROOT, 'projects');
   if (fs.existsSync(projectsDir)) {
     const slugs = fs
       .readdirSync(projectsDir, { withFileTypes: true })
       .filter((d) => d.isDirectory() && fs.existsSync(path.join(projectsDir, d.name, 'scene.html')))
       .map((d) => d.name);
-    console.log(`\nProjects  : ${slugs.length > 0 ? slugs.join(', ') : '(belum ada)'}`);
+    console.log(`Projects  : ${slugs.length > 0 ? slugs.join(', ') : '(belum ada)'}`);
   }
 
   console.log('\nStatus    :', hasError ? 'BELUM SIAP (perbaiki item di atas)' : 'SIAP PRODUKSI!');

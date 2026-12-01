@@ -10,6 +10,7 @@
   "scripts": {
     "doctor": "node src/doctor.mjs",
     "new": "node src/new-project.mjs",
+    "new-brand": "node src/new-brand.mjs",
     "inspect": "node src/inspect.mjs",
     "preview": "node src/preview.mjs",
     "qa": "node src/qa.mjs",

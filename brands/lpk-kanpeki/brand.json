@@ -1,0 +1,50 @@
+{
+  "slug": "lpk-kanpeki",
+  "name": "LPK KANPEKI",
+  "fullName": "LPK Kanpeki Yume Lampung",
+  "tagline": "Menempa Potensi, Mewujudkan Mimpi.",
+  "industry": "Lembaga Pelatihan & Persiapan Kerja ke Jepang (Pringsewu, Lampung)",
+  "paletteVerified": true,
+  "logo": {
+    "file": "",
+    "iconBg": "#0757F9",
+    "style": "rounded-tile"
+  },
+  "colors": {
+    "primary": "#0757F9",
+    "primarySoft": "#EAF2FF",
+    "secondary": "#002454",
+    "accent": "#F4B942",
+    "accentSoft": "#FEF7E6",
+    "success": "#16A34A",
+    "successSoft": "#E8F8EE",
+    "danger": "#EF4444",
+    "dangerSoft": "#FEECEB",
+    "background": "#FFFFFF",
+    "surface": "#F4F7FB",
+    "text": "#002454",
+    "muted": "#526581",
+    "border": "#DCE6F5"
+  },
+  "typography": {
+    "headingFont": "'Plus Jakarta Sans', 'Manrope', 'Poppins', -apple-system, sans-serif",
+    "bodyFont": "'Plus Jakarta Sans', 'Manrope', 'Poppins', -apple-system, sans-serif",
+    "headingWeight": 800,
+    "uppercaseHeadings": false
+  },
+  "motionDna": {
+    "vibe": "structured-japanese-modern",
+    "pacing": "disciplined-crisp",
+    "cornerRadius": "28px",
+    "strokeWidth": 5,
+    "defaultRatio": "9:16",
+    "motifs": ["clean-grid", "evaluation-checklist", "progress-steps", "gold-accent-line"],
+    "preferredTransitions": ["slide-clean", "fade-lift", "stepper"]
+  },
+  "voiceTone": {
+    "style": "Dekat, tegas pada standar, suportif, jujur tentang proses (MinKa & Yume-San)",
+    "formula": "Kekhawatiran Yume-San → Latihan spesifik → Bukti perkembangan → Satu langkah bersama MinKa",
+    "defaultCta": "Mau tahu jalur yang sesuai sama persiapanmu? Konsultasi dulu ke MinKa, ya.",
+    "hashtags": ["#KerjaKeJepang", "#LPKKanpekiPringsewu", "#PelatihanKerja", "#SemangatKeJepang"]
+  }
+}

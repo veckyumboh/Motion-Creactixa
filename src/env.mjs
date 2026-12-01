@@ -161,6 +161,55 @@ export function resolveProjectDir(projectArg) {
   return dir;
 }
 
+function deepMerge(base = {}, override = {}) {
+  const result = { ...base };
+  for (const [k, v] of Object.entries(override || {})) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && base?.[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) {
+      result[k] = deepMerge(base[k], v);
+    } else if (v !== undefined) {
+      result[k] = v;
+    }
+  }
+  return result;
+}
+
+export function listBrands() {
+  const brandsDir = path.join(REPO_ROOT, 'brands');
+  if (!fs.existsSync(brandsDir)) return [];
+  return fs
+    .readdirSync(brandsDir, { withFileTypes: true })
+    .filter(
+      (d) =>
+        d.isDirectory() &&
+        !d.name.startsWith('_') &&
+        fs.existsSync(path.join(brandsDir, d.name, 'brand.json'))
+    )
+    .map((d) => d.name)
+    .sort();
+}
+
+export function loadBrandDna(brandSlug) {
+  if (!brandSlug) return null;
+  const brandDir = path.join(REPO_ROOT, 'brands', brandSlug);
+  const brandJsonPath = path.join(brandDir, 'brand.json');
+  if (!fs.existsSync(brandJsonPath)) {
+    throw new Error(`Brand DNA "${brandSlug}" tidak ditemukan di brands/${brandSlug}/brand.json`);
+  }
+  const dna = JSON.parse(fs.readFileSync(brandJsonPath, 'utf8'));
+  const contextPath = path.join(brandDir, 'context.md');
+  const dnaMdPath = path.join(brandDir, 'dna.md');
+  if (dna.logo?.file) {
+    const absLogo = path.resolve(brandDir, dna.logo.file);
+    if (fs.existsSync(absLogo)) {
+      dna.logo.url = '/' + path.relative(REPO_ROOT, absLogo).split(path.sep).join('/');
+    }
+  }
+  dna._brandDir = brandDir;
+  dna._contextPath = fs.existsSync(contextPath) ? contextPath : null;
+  dna._dnaPath = fs.existsSync(dnaMdPath) ? dnaMdPath : null;
+  return dna;
+}
+
 export function loadProjectBundle(projectArg) {
   const projectDir = resolveProjectDir(projectArg);
   const slug = path.basename(projectDir);
@@ -171,9 +220,12 @@ export function loadProjectBundle(projectArg) {
   const projectConfig = fs.existsSync(projectJsonPath)
     ? JSON.parse(fs.readFileSync(projectJsonPath, 'utf8'))
     : {};
-  const brand = fs.existsSync(brandJsonPath)
+  const localBrand = fs.existsSync(brandJsonPath)
     ? JSON.parse(fs.readFileSync(brandJsonPath, 'utf8'))
     : {};
+
+  const sharedBrand = projectConfig.brandRef ? loadBrandDna(projectConfig.brandRef) : null;
+  const brand = sharedBrand ? deepMerge(sharedBrand, localBrand) : localBrand;
 
   const srtFile = projectConfig.srtFile || 'subtitles.srt';
   const srtPath = path.resolve(projectDir, srtFile);
@@ -188,6 +240,7 @@ export function loadProjectBundle(projectArg) {
     projectDir,
     relProjectUrl,
     srtPath: fs.existsSync(srtPath) ? srtPath : null,
+    brandRef: projectConfig.brandRef || null,
     projectConfig,
     brand,
     srtCues,

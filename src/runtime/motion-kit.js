@@ -127,8 +127,21 @@
     for (const [k, cssVar] of Object.entries(map)) {
       if (colors[k]) root.style.setProperty(cssVar, colors[k]);
     }
-    if (brand.fontFamily) {
+    if (brand.typography?.bodyFont) {
+      root.style.setProperty('--font-sans', brand.typography.bodyFont);
+    } else if (brand.fontFamily) {
       root.style.setProperty('--font-sans', brand.fontFamily);
+    }
+    if (brand.typography?.headingFont) {
+      root.style.setProperty('--font-heading', brand.typography.headingFont);
+    }
+    if (brand.motionDna?.cornerRadius) {
+      root.style.setProperty('--brand-radius', brand.motionDna.cornerRadius);
+    }
+    if (brand.logo?.url) {
+      document.querySelectorAll('[data-brand-logo]').forEach((node) => {
+        node.innerHTML = `<img src="${brand.logo.url}" alt="${brand.name || 'Logo'}" style="width:100%;height:100%;object-fit:contain;" />`;
+      });
     }
 
     if (brand.name) {
