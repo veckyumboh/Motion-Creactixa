@@ -4,6 +4,8 @@ node_modules/
 Thumbs.db
 *.log
 
-# Build & render outputs (heavy binaries/frames)
+# Production video projects & render outputs (keep only demo-starter in git)
+projects/*
+!projects/demo-starter/
 projects/*/dist/
 dist/
